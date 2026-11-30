@@ -15,8 +15,7 @@
 
     <!-- Custom fonts for this template -->
     <link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- Plugin CSS -->
     <link href="vendor/magnific-popup/magnific-popup.css" rel="stylesheet" type="text/css">
@@ -25,21 +24,92 @@
     <link href="css/freelancer.min.css" rel="stylesheet">
 
     <style>
-      .stat { font-family: Montserrat, sans-serif; }
-      .stat .num { font-size: 2rem; font-weight: 700; display: block; }
-      .stat .label { font-size: 0.95rem; }
-      .job { text-align: left; margin-bottom: 2.5rem; }
-      .job h4 { margin-bottom: 0.2rem; }
-      .job .meta { color: #6c757d; font-size: 0.95rem; margin-bottom: 0.75rem; }
-      .job ul { padding-left: 1.2rem; }
-      .job li { margin-bottom: 0.4rem; }
-      .skill-group { text-align: left; margin-bottom: 1.5rem; }
-      .skill-group h5 { text-transform: uppercase; font-size: 1rem; }
-      .tag { display: inline-block; background: #fff; color: #2C3E50; border-radius: 1rem;
-             padding: 0.2rem 0.75rem; margin: 0 0.3rem 0.4rem 0; font-size: 0.9rem; }
-      .building { text-align: left; border-left: 4px solid #18BC9C; padding: 0.5rem 1rem; margin-bottom: 1rem; background: #f8f9fa; }
-      .building h5 { margin-bottom: 0.25rem; }
-      .pub { text-align: left; margin-bottom: 1rem; }
+      :root { --navy:#0f1f33; --navy-2:#16324f; --accent:#14b8a6; --accent-dark:#0f766e;
+              --ink:#1e293b; --muted:#64748b; --soft:#f4f7fb; --line:#e2e8f0; }
+      html { scroll-behavior:smooth; }
+      body { font-family:Inter, system-ui, sans-serif; color:var(--ink); background:#fff; }
+      h1,h2,h3,h4,h5,h6,.navbar,.btn,.navbar-brand { font-family:'Plus Jakarta Sans', Inter, system-ui, sans-serif; }
+      h2.text-uppercase { letter-spacing:.04em; font-weight:800; }
+      section { padding:6rem 0; }
+      .text-secondary { color:var(--ink) !important; }
+
+      /* nav */
+      #mainNav { background:rgba(15,31,51,.92) !important; backdrop-filter:blur(10px); }
+      #mainNav .navbar-nav li.nav-item a.nav-link { font-size:.85rem; letter-spacing:.06em; }
+      #mainNav .navbar-nav li.nav-item a.nav-link:hover,
+      #mainNav .navbar-nav li.nav-item a.nav-link.active { color:var(--accent); background:transparent; }
+      #mainNav .navbar-toggler { background:var(--accent) !important; }
+
+      /* header */
+      header.masthead { background:radial-gradient(circle at 85% 15%, rgba(20,184,166,.35), transparent 40%),
+                        linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, var(--accent-dark) 100%) !important; }
+      header.masthead h1 { font-weight:800; letter-spacing:.02em; }
+      header.masthead .lead { max-width:640px; margin-left:auto; margin-right:auto; opacity:.9; }
+      header.masthead img.rounded-circle { width:180px; height:180px; object-fit:cover; border:4px solid rgba(255,255,255,.85); box-shadow:0 10px 30px rgba(0,0,0,.35); }
+      .open-pill { display:inline-block; background:rgba(20,184,166,.18); border:1px solid rgba(20,184,166,.6);
+                   color:#99f6e4; border-radius:999px; padding:.3rem .9rem; font-size:.85rem; margin-bottom:1rem; }
+
+      /* dividers: replace the star with a clean accent bar */
+      hr.star-dark, hr.star-light { max-width:64px; height:4px; border:0; border-radius:2px; background:var(--accent);
+                                    margin:1.25rem auto 3rem; }
+      hr.star-dark:after, hr.star-light:after { display:none; }
+
+      .btn-primary { background:var(--accent); border-color:var(--accent); }
+      .btn-primary:hover, .btn-primary:focus { background:var(--accent-dark); border-color:var(--accent-dark); }
+      .btn-outline-light:hover { color:var(--navy); }
+
+      /* about */
+      .stat { font-family:'Plus Jakarta Sans', sans-serif; }
+      .stat .box { background:var(--soft); border:1px solid var(--line); border-radius:16px; padding:1.4rem 1rem; height:100%; }
+      .stat .num { font-size:2.2rem; font-weight:800; display:block; color:var(--accent-dark); }
+      .stat .label { font-size:.92rem; color:var(--muted); font-family:Inter, sans-serif; }
+
+      /* experience */
+      #workex { background:var(--soft) !important; }
+      .job { text-align:left; margin-bottom:1.5rem; background:#fff; border:1px solid var(--line); border-radius:16px;
+             padding:1.6rem 1.8rem; box-shadow:0 2px 10px rgba(15,31,51,.04); }
+      .job h4 { margin-bottom:.2rem; font-weight:700; }
+      .job .meta { color:var(--muted); font-size:.95rem; margin-bottom:.75rem; }
+      .job ul { padding-left:1.2rem; margin-bottom:0; }
+      .job li { margin-bottom:.45rem; }
+      .job b { color:var(--accent-dark); }
+      .pub { text-align:left; margin-bottom:1rem; background:#fff; border-left:4px solid var(--accent); padding:.9rem 1.2rem; border-radius:8px; }
+
+      /* skills */
+      #skills { background:var(--navy) !important; }
+      .skill-group { text-align:left; margin-bottom:1.5rem; }
+      .skill-card { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:1.3rem 1.4rem; height:100%; }
+      .skill-card h5 { font-size:.95rem; letter-spacing:.06em; text-transform:uppercase; color:#99f6e4; margin-bottom:.9rem; }
+      .skill-card h5 i { margin-right:.45rem; }
+      .tag { display:inline-block; background:rgba(255,255,255,.1); color:#fff; border-radius:999px;
+             padding:.25rem .8rem; margin:0 .35rem .45rem 0; font-size:.88rem; }
+      .skill-card.learning { border-style:dashed; border-color:rgba(20,184,166,.6); }
+      .skill-card.learning .tag { background:rgba(20,184,166,.2); }
+
+      /* projects */
+      .section-sub { color:var(--muted); max-width:680px; margin:0 auto 2.5rem; text-align:center; }
+      .group-title { font-weight:800; text-transform:uppercase; letter-spacing:.05em; font-size:1.3rem; margin-bottom:.4rem; }
+      .portfolio .portfolio-item { max-width:none; border-radius:16px; overflow:hidden; background:#fff;
+                                   border:1px solid var(--line); box-shadow:0 4px 16px rgba(15,31,51,.06);
+                                   transition:transform .2s ease, box-shadow .2s ease; margin-bottom:2rem; color:var(--ink); }
+      .portfolio .portfolio-item:hover { transform:translateY(-4px); box-shadow:0 12px 28px rgba(15,31,51,.14); text-decoration:none; }
+      .portfolio .portfolio-item img { width:100%; aspect-ratio:900/650; object-fit:cover; display:block; }
+      .portfolio .portfolio-item .portfolio-item-caption { background-color:rgba(15,118,110,.88); }
+      .card-body-p { display:block; padding:1rem 1.2rem 1.1rem; text-align:left; }
+      .card-body-p .t { font-family:'Plus Jakarta Sans', sans-serif; font-weight:700; font-size:1.05rem; display:block; }
+      .card-body-p .d { color:var(--muted); font-size:.9rem; display:block; margin-top:.25rem; }
+      .status { position:absolute; top:12px; right:12px; z-index:2; background:#fff; color:var(--accent-dark);
+                font-weight:600; font-size:.75rem; border-radius:999px; padding:.2rem .7rem; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+      .stack { margin-top:.6rem; }
+      .stack span { display:inline-block; font-size:.75rem; background:var(--soft); border:1px solid var(--line);
+                    border-radius:999px; padding:.1rem .55rem; margin:0 .25rem .3rem 0; color:var(--ink); }
+      .portfolio-modal .portfolio-modal-dialog p, .portfolio-modal ul.modal-list { text-align:left; }
+      .readme-btn { margin:0 .4rem .8rem; }
+
+      /* footer */
+      .footer { background:var(--navy-2) !important; }
+      .copyright { background:var(--navy) !important; }
+      .footer .btn-social:hover { background:var(--accent); border-color:var(--accent); }
     </style>
   </head>
 
@@ -82,6 +152,7 @@
         <h1 class="text-uppercase mb-0">Sayali Walke</h1>
         <hr class="star-light">
         <h2 class="font-weight-light mb-3">Senior Data Engineer &middot; BI Engineer</h2>
+        <div class="open-pill"><i class="fa fa-circle mr-1" style="font-size:.6rem"></i> Open to Data Engineer &amp; BI Engineer roles &middot; Seattle area / remote</div>
         <p class="lead mb-4">I build data pipelines, cloud data platforms and dashboards that turn messy, multi-source data into decisions.</p>
         <a class="btn btn-xl btn-outline-light" href="documents/resume.pdf" target="_blank">
           <i class="fa fa-download mr-2"></i>
@@ -105,10 +176,10 @@
         </div>
 
         <div class="row text-center text-secondary mt-4">
-          <div class="col-6 col-md-3 mb-4 stat"><span class="num">$4B</span><span class="label">Global Fund investment planning supported by my forecasting model</span></div>
-          <div class="col-6 col-md-3 mb-4 stat"><span class="num">205</span><span class="label">countries covered in a database I architected</span></div>
-          <div class="col-6 col-md-3 mb-4 stat"><span class="num">70%</span><span class="label">less manual analysis time on a surveillance platform</span></div>
-          <div class="col-6 col-md-3 mb-4 stat"><span class="num">2</span><span class="label">peer-reviewed publications as co-author</span></div>
+          <div class="col-6 col-md-3 mb-4 stat"><div class="box"><span class="num">$4B</span><span class="label">Global Fund investment planning supported by my forecasting model</span></div></div>
+          <div class="col-6 col-md-3 mb-4 stat"><div class="box"><span class="num">205</span><span class="label">countries covered in a database I architected</span></div></div>
+          <div class="col-6 col-md-3 mb-4 stat"><div class="box"><span class="num">70%</span><span class="label">less manual analysis time on a surveillance platform</span></div></div>
+          <div class="col-6 col-md-3 mb-4 stat"><div class="box"><span class="num">2</span><span class="label">peer-reviewed publications as co-author</span></div></div>
         </div>
       </div>
     </section>
@@ -173,33 +244,57 @@
     <!-- Skills Section -->
     <section class="bg-primary text-white mb-0" id="skills">
       <div class="container">
-        <h2 class="text-center text-uppercase text-white">Skills</h2>
-        <hr class="star-light mb-5">
+        <h2 class="text-center text-uppercase text-white mb-0">Skills</h2>
+        <hr class="star-light">
         <div class="row">
-          <div class="col-md-6 col-lg-4 skill-group">
-            <h5>Languages</h5>
-            <span class="tag">SQL</span><span class="tag">Python</span><span class="tag">R</span><span class="tag">Java</span>
-          </div>
-          <div class="col-md-6 col-lg-4 skill-group">
-            <h5>Databases &amp; Warehouses</h5>
-            <span class="tag">SQL Server</span><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">Snowflake</span><span class="tag">BigQuery</span><span class="tag">Redshift</span><span class="tag">DynamoDB</span>
-          </div>
-          <div class="col-md-6 col-lg-4 skill-group">
-            <h5>Cloud (AWS)</h5>
-            <span class="tag">S3</span><span class="tag">IAM</span><span class="tag">Glue</span><span class="tag">Athena</span><span class="tag">Step Functions</span><span class="tag">CDK</span><span class="tag">EMR</span><span class="tag">Lambda</span>
-          </div>
-          <div class="col-md-6 col-lg-4 skill-group">
-            <h5>Pipelines &amp; Modeling</h5>
-            <span class="tag">ETL / ELT</span><span class="tag">dbt</span><span class="tag">Alteryx</span><span class="tag">Data modeling</span><span class="tag">Hadoop</span>
-          </div>
-          <div class="col-md-6 col-lg-4 skill-group">
-            <h5>BI &amp; Visualization</h5>
-            <span class="tag">Tableau</span><span class="tag">Power BI</span><span class="tag">SSRS</span>
-          </div>
-          <div class="col-md-6 col-lg-4 skill-group">
-            <h5>Analytics &amp; Other</h5>
-            <span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">scikit-learn</span><span class="tag">Power Apps</span><span class="tag">SharePoint</span><span class="tag">Postman</span>
-          </div>
+          <div class="col-md-6 col-lg-4 mb-4 skill-group"><div class="skill-card ">
+            <h5><i class="fa fa-code"></i>Languages</h5>
+            <span class="tag">SQL</span><span class="tag">T-SQL</span><span class="tag">PL/SQL</span><span class="tag">Python</span><span class="tag">R</span><span class="tag">Java</span>
+          </div></div>
+          <div class="col-md-6 col-lg-4 mb-4 skill-group"><div class="skill-card ">
+            <h5><i class="fa fa-database"></i>Databases &amp; Warehouses</h5>
+            <span class="tag">SQL Server</span><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">Snowflake</span><span class="tag">BigQuery</span><span class="tag">Redshift</span><span class="tag">DynamoDB</span><span class="tag">MongoDB</span><span class="tag">MS Access</span>
+          </div></div>
+          <div class="col-md-6 col-lg-4 mb-4 skill-group"><div class="skill-card ">
+            <h5><i class="fa fa-cloud"></i>AWS Cloud</h5>
+            <span class="tag">S3</span><span class="tag">IAM</span><span class="tag">Glue</span><span class="tag">Athena</span><span class="tag">Step Functions</span><span class="tag">Lambda</span><span class="tag">CDK</span><span class="tag">EMR</span><span class="tag">SNS</span><span class="tag">Elastic Beanstalk</span>
+          </div></div>
+          <div class="col-md-6 col-lg-4 mb-4 skill-group"><div class="skill-card ">
+            <h5><i class="fa fa-random"></i>Data Engineering &amp; ETL</h5>
+            <span class="tag">ETL / ELT pipelines</span><span class="tag">Data integration</span><span class="tag">dbt</span><span class="tag">Alteryx</span><span class="tag">REST APIs</span><span class="tag">Postman</span><span class="tag">Box API</span><span class="tag">Automation</span>
+          </div></div>
+          <div class="col-md-6 col-lg-4 mb-4 skill-group"><div class="skill-card ">
+            <h5><i class="fa fa-sitemap"></i>Data Modeling &amp; Design</h5>
+            <span class="tag">Relational database design</span><span class="tag">Dimensional modeling</span><span class="tag">ERD design</span><span class="tag">Stored procedures</span><span class="tag">Views &amp; triggers</span><span class="tag">Query optimization</span>
+          </div></div>
+          <div class="col-md-6 col-lg-4 mb-4 skill-group"><div class="skill-card ">
+            <h5><i class="fa fa-server"></i>Big Data</h5>
+            <span class="tag">Hadoop MapReduce</span><span class="tag">Hive</span><span class="tag">Pig</span><span class="tag">Apache Mahout</span><span class="tag">MongoDB MapReduce</span>
+          </div></div>
+          <div class="col-md-6 col-lg-4 mb-4 skill-group"><div class="skill-card ">
+            <h5><i class="fa fa-bar-chart"></i>BI &amp; Visualization</h5>
+            <span class="tag">Tableau</span><span class="tag">Power BI</span><span class="tag">SSRS</span><span class="tag">Dashboard design</span><span class="tag">KPI reporting</span><span class="tag">Self-service analytics</span>
+          </div></div>
+          <div class="col-md-6 col-lg-4 mb-4 skill-group"><div class="skill-card ">
+            <h5><i class="fa fa-line-chart"></i>Analytics &amp; Statistics</h5>
+            <span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">scikit-learn</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">PyTorch</span><span class="tag">Forecasting</span><span class="tag">Survey analysis (R)</span><span class="tag">DHIS2 / DHS / MICS data</span>
+          </div></div>
+          <div class="col-md-6 col-lg-4 mb-4 skill-group"><div class="skill-card ">
+            <h5><i class="fa fa-shield"></i>Governance &amp; Data Quality</h5>
+            <span class="tag">Access control (IAM)</span><span class="tag">Role-based privileges</span><span class="tag">Metadata management</span><span class="tag">Data validation</span><span class="tag">Data reconciliation</span><span class="tag">Sensitive / clinical data</span>
+          </div></div>
+          <div class="col-md-6 col-lg-4 mb-4 skill-group"><div class="skill-card ">
+            <h5><i class="fa fa-mobile"></i>Apps &amp; Collaboration</h5>
+            <span class="tag">Power Apps</span><span class="tag">SharePoint</span><span class="tag">Git / GitHub</span><span class="tag">Technical documentation</span>
+          </div></div>
+          <div class="col-md-6 col-lg-4 mb-4 skill-group"><div class="skill-card ">
+            <h5><i class="fa fa-users"></i>Professional</h5>
+            <span class="tag">Stakeholder communication</span><span class="tag">Cross-functional delivery</span><span class="tag">Mentoring</span><span class="tag">Peer-reviewed research</span>
+          </div></div>
+          <div class="col-md-6 col-lg-4 mb-4 skill-group"><div class="skill-card learning">
+            <h5><i class="fa fa-rocket"></i>Building with now</h5>
+            <span class="tag">Apache Airflow</span><span class="tag">Apache Kafka</span><span class="tag">Looker (LookML)</span><span class="tag">Docker</span><span class="tag">Generative BI</span><span class="tag">LLM text-to-SQL</span><span class="tag">RAG (FAISS / Chroma)</span><span class="tag">Streamlit</span><span class="tag">Plotly</span>
+          </div></div>
         </div>
       </div>
     </section>
@@ -208,119 +303,176 @@
     <section class="portfolio" id="portfolio">
       <div class="container">
         <h2 class="text-center text-uppercase text-secondary mb-0">Projects</h2>
-        <hr class="star-dark mb-5">
+        <hr class="star-dark">
 
-        <h4 class="text-secondary text-uppercase mb-3">Currently building</h4>
-        <div class="row mb-5">
-          <div class="col-md-4"><div class="building"><h5>Metric Monitoring &amp; Experimentation Analytics on AWS</h5><small class="text-muted">In progress</small></div></div>
-          <div class="col-md-4"><div class="building"><h5>Governed Metrics Layer for Self-Service Analytics</h5><small class="text-muted">In progress</small></div></div>
-          <div class="col-md-4"><div class="building"><h5>Lakehouse for Structured + Unstructured Retail Data</h5><small class="text-muted">In progress</small></div></div>
-        </div>
-
-        <h4 class="text-secondary text-uppercase mb-3">Earlier projects</h4>
+        <h3 class="group-title text-center">Featured Projects</h3>
+        <p class="section-sub">Hands-on builds in the modern data stack: streaming, orchestration, semantic layers and generative BI. Each has a README with the architecture and build plan, and screenshots are added as each one ships.</p>
         <div class="row">
           <div class="col-md-6 col-lg-4">
-            <a class="portfolio-item d-block mx-auto" href="#portfolio-modal-8">
-              <div class="portfolio-item-caption d-flex position-absolute h-100 w-100">
+            <a class="portfolio-item d-block mx-auto position-relative" href="#portfolio-modal-f1">
+              <span class="status"><i class="fa fa-wrench mr-1"></i>In progress</span><div class="portfolio-item-caption d-flex position-absolute h-100 w-100">
                 <div class="portfolio-item-caption-content my-auto w-100 text-center text-white"><i class="fa fa-search-plus fa-3x"></i></div>
               </div>
-              <img class="img-fluid" src="img/stockmarket.jpg" alt="Stock analysis"><center><b>Stock Analysis ETL &amp; Price Prediction</b></center>
+              <img class="img-fluid" src="img/projects/generative-bi.jpg" alt="Generative BI Platform">
+              <span class="card-body-p"><span class="t">Generative BI Platform</span><span class="d">Ask a question in plain English, get a dashboard nobody pre-built.</span><span class="stack"><span>LLM</span><span>RAG</span><span>Text-to-SQL</span><span>Streamlit</span><span>Plotly</span></span></span>
             </a>
           </div>
           <div class="col-md-6 col-lg-4">
-            <a class="portfolio-item d-block mx-auto" href="#portfolio-modal-9">
-              <div class="portfolio-item-caption d-flex position-absolute h-100 w-100">
+            <a class="portfolio-item d-block mx-auto position-relative" href="#portfolio-modal-f2">
+              <span class="status"><i class="fa fa-wrench mr-1"></i>In progress</span><div class="portfolio-item-caption d-flex position-absolute h-100 w-100">
                 <div class="portfolio-item-caption-content my-auto w-100 text-center text-white"><i class="fa fa-search-plus fa-3x"></i></div>
               </div>
-              <img class="img-fluid" src="img/amazon.png" alt="Amazon recommender"><center><b>Amazon Recommender System (Hadoop)</b></center>
+              <img class="img-fluid" src="img/projects/streaming-payments.jpg" alt="Streaming Payments Platform">
+              <span class="card-body-p"><span class="t">Streaming Payments Platform</span><span class="d">Real-time payment events from Kafka to Looker, reconciled to the cent.</span><span class="stack"><span>Kafka</span><span>Airflow</span><span>Snowflake</span><span>dbt</span><span>Looker</span></span></span>
             </a>
           </div>
           <div class="col-md-6 col-lg-4">
-            <a class="portfolio-item d-block mx-auto" href="#portfolio-modal-13">
-              <div class="portfolio-item-caption d-flex position-absolute h-100 w-100">
+            <a class="portfolio-item d-block mx-auto position-relative" href="#portfolio-modal-f3">
+              <span class="status"><i class="fa fa-wrench mr-1"></i>In progress</span><div class="portfolio-item-caption d-flex position-absolute h-100 w-100">
                 <div class="portfolio-item-caption-content my-auto w-100 text-center text-white"><i class="fa fa-search-plus fa-3x"></i></div>
               </div>
-              <img class="img-fluid" src="img/aws.png" alt="University portal on AWS"><center><b>University Portal on AWS</b></center>
+              <img class="img-fluid" src="img/projects/metric-monitoring.jpg" alt="Metric Monitoring &amp; Experimentation">
+              <span class="card-body-p"><span class="t">Metric Monitoring &amp; Experimentation</span><span class="d">Automated KPI anomaly alerts and A/B test analytics on AWS.</span><span class="stack"><span>S3</span><span>Glue</span><span>Athena</span><span>Step Functions</span><span>CDK</span></span></span>
             </a>
           </div>
           <div class="col-md-6 col-lg-4">
-            <a class="portfolio-item d-block mx-auto" href="#portfolio-modal-3">
-              <div class="portfolio-item-caption d-flex position-absolute h-100 w-100">
+            <a class="portfolio-item d-block mx-auto position-relative" href="#portfolio-modal-f4">
+              <span class="status"><i class="fa fa-wrench mr-1"></i>In progress</span><div class="portfolio-item-caption d-flex position-absolute h-100 w-100">
                 <div class="portfolio-item-caption-content my-auto w-100 text-center text-white"><i class="fa fa-search-plus fa-3x"></i></div>
               </div>
-              <img class="img-fluid" src="img/restaurant.jpg" alt="Food ordering database"><center><b>Online Food Ordering Database</b></center>
+              <img class="img-fluid" src="img/projects/governed-metrics.jpg" alt="Governed Metrics Layer">
+              <span class="card-body-p"><span class="t">Governed Metrics Layer</span><span class="d">One tested definition per metric, for trustworthy self-service analytics.</span><span class="stack"><span>dbt</span><span>Snowflake</span><span>CI</span><span>Power BI</span></span></span>
             </a>
           </div>
           <div class="col-md-6 col-lg-4">
-            <a class="portfolio-item d-block mx-auto" href="#portfolio-modal-10">
+            <a class="portfolio-item d-block mx-auto position-relative" href="#portfolio-modal-f5">
+              <span class="status"><i class="fa fa-wrench mr-1"></i>In progress</span><div class="portfolio-item-caption d-flex position-absolute h-100 w-100">
+                <div class="portfolio-item-caption-content my-auto w-100 text-center text-white"><i class="fa fa-search-plus fa-3x"></i></div>
+              </div>
+              <img class="img-fluid" src="img/projects/retail-lakehouse.jpg" alt="Retail Lakehouse">
+              <span class="card-body-p"><span class="t">Retail Lakehouse</span><span class="d">Structured and unstructured retail data in one medallion lakehouse.</span><span class="stack"><span>PySpark</span><span>Lakehouse</span><span>S3</span><span>Delta / Iceberg</span></span></span>
+            </a>
+          </div>
+        </div>
+
+        <h3 class="group-title text-center mt-5">Graduate Projects</h3>
+        <p class="section-sub">Projects from my Master's in Information Systems at Northeastern University.</p>
+        <div class="row">
+          <div class="col-md-6 col-lg-4">
+            <a class="portfolio-item d-block mx-auto position-relative" href="#portfolio-modal-8">
               <div class="portfolio-item-caption d-flex position-absolute h-100 w-100">
                 <div class="portfolio-item-caption-content my-auto w-100 text-center text-white"><i class="fa fa-search-plus fa-3x"></i></div>
               </div>
-              <img class="img-fluid" src="img/hadoop.png" alt="Hadoop"><center><b>Big Data Analysis: Hadoop</b></center>
+              <img class="img-fluid" src="img/stockmarket.jpg" alt="Stock Analysis ETL &amp; Price Prediction">
+              <span class="card-body-p"><span class="t">Stock Analysis ETL &amp; Price Prediction</span><span class="d">Web scraping, SQL Server ETL, Power BI</span></span>
             </a>
           </div>
           <div class="col-md-6 col-lg-4">
-            <a class="portfolio-item d-block mx-auto" href="#portfolio-modal-11">
+            <a class="portfolio-item d-block mx-auto position-relative" href="#portfolio-modal-9">
               <div class="portfolio-item-caption d-flex position-absolute h-100 w-100">
                 <div class="portfolio-item-caption-content my-auto w-100 text-center text-white"><i class="fa fa-search-plus fa-3x"></i></div>
               </div>
-              <img class="img-fluid" src="img/mongodb.png" alt="MongoDB"><center><b>Big Data Analysis: MongoDB</b></center>
+              <img class="img-fluid" src="img/amazon.png" alt="Amazon Recommender System">
+              <span class="card-body-p"><span class="t">Amazon Recommender System</span><span class="d">Hadoop MapReduce on 130M+ records</span></span>
             </a>
           </div>
           <div class="col-md-6 col-lg-4">
-            <a class="portfolio-item d-block mx-auto" href="#portfolio-modal-1">
+            <a class="portfolio-item d-block mx-auto position-relative" href="#portfolio-modal-13">
               <div class="portfolio-item-caption d-flex position-absolute h-100 w-100">
                 <div class="portfolio-item-caption-content my-auto w-100 text-center text-white"><i class="fa fa-search-plus fa-3x"></i></div>
               </div>
-              <img class="img-fluid" src="img/Segmentation.png" alt="Customer segmentation"><center><b>Customer Segmentation</b></center>
+              <img class="img-fluid" src="img/aws.png" alt="University Portal on AWS">
+              <span class="card-body-p"><span class="t">University Portal on AWS</span><span class="d">Serverless REST API on AWS</span></span>
             </a>
           </div>
           <div class="col-md-6 col-lg-4">
-            <a class="portfolio-item d-block mx-auto" href="#portfolio-modal-12">
+            <a class="portfolio-item d-block mx-auto position-relative" href="#portfolio-modal-3">
               <div class="portfolio-item-caption d-flex position-absolute h-100 w-100">
                 <div class="portfolio-item-caption-content my-auto w-100 text-center text-white"><i class="fa fa-search-plus fa-3x"></i></div>
               </div>
-              <img class="img-fluid" src="img/aircraft.jpg" alt="Aircraft data"><center><b>Aircraft Data Analysis</b></center>
+              <img class="img-fluid" src="img/restaurant.jpg" alt="Online Food Ordering Database">
+              <span class="card-body-p"><span class="t">Online Food Ordering Database</span><span class="d">Database design, SQL, Power BI</span></span>
             </a>
           </div>
           <div class="col-md-6 col-lg-4">
-            <a class="portfolio-item d-block mx-auto" href="#portfolio-modal-2">
+            <a class="portfolio-item d-block mx-auto position-relative" href="#portfolio-modal-10">
               <div class="portfolio-item-caption d-flex position-absolute h-100 w-100">
                 <div class="portfolio-item-caption-content my-auto w-100 text-center text-white"><i class="fa fa-search-plus fa-3x"></i></div>
               </div>
-              <img class="img-fluid" src="img/book.jpg" alt="Book covers"><center><b>Judge a Book by Its Cover</b></center>
+              <img class="img-fluid" src="img/hadoop.png" alt="Big Data Analysis: Hadoop">
+              <span class="card-body-p"><span class="t">Big Data Analysis: Hadoop</span><span class="d">MapReduce, Hive, Pig</span></span>
             </a>
           </div>
           <div class="col-md-6 col-lg-4">
-            <a class="portfolio-item d-block mx-auto" href="#portfolio-modal-4">
+            <a class="portfolio-item d-block mx-auto position-relative" href="#portfolio-modal-11">
               <div class="portfolio-item-caption d-flex position-absolute h-100 w-100">
                 <div class="portfolio-item-caption-content my-auto w-100 text-center text-white"><i class="fa fa-search-plus fa-3x"></i></div>
               </div>
-              <img class="img-fluid" src="img/diabetes.jpg" alt="Diabetes prediction"><center><b>Diabetes Prediction</b></center>
+              <img class="img-fluid" src="img/mongodb.png" alt="Big Data Analysis: MongoDB">
+              <span class="card-body-p"><span class="t">Big Data Analysis: MongoDB</span><span class="d">MongoDB MapReduce</span></span>
             </a>
           </div>
           <div class="col-md-6 col-lg-4">
-            <a class="portfolio-item d-block mx-auto" href="#portfolio-modal-5">
+            <a class="portfolio-item d-block mx-auto position-relative" href="#portfolio-modal-1">
               <div class="portfolio-item-caption d-flex position-absolute h-100 w-100">
                 <div class="portfolio-item-caption-content my-auto w-100 text-center text-white"><i class="fa fa-search-plus fa-3x"></i></div>
               </div>
-              <img class="img-fluid" src="img/creditcard.jpg" alt="Credit card fraud"><center><b>Credit Card Fraud Detection</b></center>
+              <img class="img-fluid" src="img/Segmentation.png" alt="Customer Segmentation">
+              <span class="card-body-p"><span class="t">Customer Segmentation</span><span class="d">RFM + k-means on 500K customers</span></span>
             </a>
           </div>
           <div class="col-md-6 col-lg-4">
-            <a class="portfolio-item d-block mx-auto" href="#portfolio-modal-6">
+            <a class="portfolio-item d-block mx-auto position-relative" href="#portfolio-modal-12">
               <div class="portfolio-item-caption d-flex position-absolute h-100 w-100">
                 <div class="portfolio-item-caption-content my-auto w-100 text-center text-white"><i class="fa fa-search-plus fa-3x"></i></div>
               </div>
-              <img class="img-fluid" src="img/home_price.jpg" alt="House prices"><center><b>House Price Prediction</b></center>
+              <img class="img-fluid" src="img/aircraft.jpg" alt="Aircraft Data Analysis">
+              <span class="card-body-p"><span class="t">Aircraft Data Analysis</span><span class="d">SQL, Python, Power BI</span></span>
             </a>
           </div>
           <div class="col-md-6 col-lg-4">
-            <a class="portfolio-item d-block mx-auto" href="#portfolio-modal-7">
+            <a class="portfolio-item d-block mx-auto position-relative" href="#portfolio-modal-2">
               <div class="portfolio-item-caption d-flex position-absolute h-100 w-100">
                 <div class="portfolio-item-caption-content my-auto w-100 text-center text-white"><i class="fa fa-search-plus fa-3x"></i></div>
               </div>
-              <img class="img-fluid" src="img/loan.jpg" alt="Bank loans"><center><b>Bank Loan Prediction</b></center>
+              <img class="img-fluid" src="img/book.jpg" alt="Judge a Book by Its Cover">
+              <span class="card-body-p"><span class="t">Judge a Book by Its Cover</span><span class="d">CNN + transfer learning</span></span>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <a class="portfolio-item d-block mx-auto position-relative" href="#portfolio-modal-4">
+              <div class="portfolio-item-caption d-flex position-absolute h-100 w-100">
+                <div class="portfolio-item-caption-content my-auto w-100 text-center text-white"><i class="fa fa-search-plus fa-3x"></i></div>
+              </div>
+              <img class="img-fluid" src="img/diabetes.jpg" alt="Diabetes Prediction">
+              <span class="card-body-p"><span class="t">Diabetes Prediction</span><span class="d">Applied statistics &amp; ML</span></span>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <a class="portfolio-item d-block mx-auto position-relative" href="#portfolio-modal-5">
+              <div class="portfolio-item-caption d-flex position-absolute h-100 w-100">
+                <div class="portfolio-item-caption-content my-auto w-100 text-center text-white"><i class="fa fa-search-plus fa-3x"></i></div>
+              </div>
+              <img class="img-fluid" src="img/creditcard.jpg" alt="Credit Card Fraud Detection">
+              <span class="card-body-p"><span class="t">Credit Card Fraud Detection</span><span class="d">Imbalanced classification</span></span>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <a class="portfolio-item d-block mx-auto position-relative" href="#portfolio-modal-6">
+              <div class="portfolio-item-caption d-flex position-absolute h-100 w-100">
+                <div class="portfolio-item-caption-content my-auto w-100 text-center text-white"><i class="fa fa-search-plus fa-3x"></i></div>
+              </div>
+              <img class="img-fluid" src="img/home_price.jpg" alt="House Price Prediction">
+              <span class="card-body-p"><span class="t">House Price Prediction</span><span class="d">Regression models</span></span>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <a class="portfolio-item d-block mx-auto position-relative" href="#portfolio-modal-7">
+              <div class="portfolio-item-caption d-flex position-absolute h-100 w-100">
+                <div class="portfolio-item-caption-content my-auto w-100 text-center text-white"><i class="fa fa-search-plus fa-3x"></i></div>
+              </div>
+              <img class="img-fluid" src="img/loan.jpg" alt="Bank Loan Prediction">
+              <span class="card-body-p"><span class="t">Bank Loan Prediction</span><span class="d">Classification models</span></span>
             </a>
           </div>
         </div>
@@ -371,7 +523,93 @@
       </a>
     </div>
 
-    <!-- Portfolio Modals -->
+    <!-- Portfolio Modals: featured projects -->
+    <div class="portfolio-modal mfp-hide" id="portfolio-modal-f1">
+      <div class="portfolio-modal-dialog bg-white">
+        <a class="close-button d-none d-md-block portfolio-modal-dismiss" href="#"><i class="fa fa-3x fa-times"></i></a>
+        <div class="container text-center"><div class="row"><div class="col-lg-8 mx-auto">
+          <h2 class="text-secondary text-uppercase mb-0">Generative BI Platform</h2>
+          <hr class="star-dark mb-4">
+          <p class="text-center"><span class="status position-static d-inline-block" style="box-shadow:none;border:1px solid #14b8a6"><i class="fa fa-wrench mr-1"></i>In progress</span></p>
+          <img class="img-fluid mb-4 rounded" src="img/projects/generative-bi.jpg" alt="Generative BI Platform">
+          <p class="mb-3">An end-to-end Generative BI system: a user asks a business question and the platform picks the metrics, writes and runs read-only SQL, chooses the charts, assembles a dashboard and writes the insights on the fly. Everything is generated from a governed semantic layer (one definition per metric), so generated numbers always match the SQL underneath.</p>
+          <ul class="modal-list mb-4"><li>LLM parses each question into a strict JSON intent, validated against the semantic layer; vague questions trigger a clarifying question instead of a guess</li><li>RAG over schema docs and metric definitions (FAISS / Chroma) grounds every intent</li><li>Query planner with SELECT-only checks, table allowlist and row limits</li><li>Rule-based chart selection plus an LLM insights pass with a number checker, so no figure appears that isn't in the results</li><li>Streamlit dashboard composer with follow-up drill-downs and an audit panel showing the SQL and definitions behind every number</li><li>Golden-set evaluation (~30 questions + traps) scored on every change</li></ul>
+          <p class="mb-4"><strong>Tech stack:</strong> Python, LLM API (Claude / OpenAI), FAISS / Chroma, Snowflake / DuckDB, dbt, Streamlit, Plotly</p>
+          <a class="btn btn-primary btn-lg rounded-pill readme-btn" href="https://github.com/sayaliwalke30/sayaliwalke30.github.io/blob/master/projects/generative-bi-platform/README.md" target="_blank"><i class="fa fa-book mr-1"></i> Read the README</a>
+          <a class="btn btn-outline-secondary btn-lg rounded-pill readme-btn portfolio-modal-dismiss" href="#"><i class="fa fa-close"></i> Close</a>
+        </div></div></div>
+      </div>
+    </div>
+
+    <div class="portfolio-modal mfp-hide" id="portfolio-modal-f2">
+      <div class="portfolio-modal-dialog bg-white">
+        <a class="close-button d-none d-md-block portfolio-modal-dismiss" href="#"><i class="fa fa-3x fa-times"></i></a>
+        <div class="container text-center"><div class="row"><div class="col-lg-8 mx-auto">
+          <h2 class="text-secondary text-uppercase mb-0">Streaming Payments Platform</h2>
+          <hr class="star-dark mb-4">
+          <p class="text-center"><span class="status position-static d-inline-block" style="box-shadow:none;border:1px solid #14b8a6"><i class="fa fa-wrench mr-1"></i>In progress</span></p>
+          <img class="img-fluid mb-4 rounded" src="img/projects/streaming-payments.jpg" alt="Streaming Payments Platform">
+          <p class="mb-3">A streaming payments pipeline that ingests simulated card-transaction events through Kafka, orchestrates loading and modeling with Airflow, models the transaction lifecycle in Snowflake with dbt, and serves governed metrics through a Looker semantic layer. Faults are injected on purpose (duplicates, malformed and late events) to prove the pipeline handles them.</p>
+          <ul class="modal-list mb-4"><li>Python producer emitting ~500 events/min across six event types, with deliberate duplicates, malformed JSON and late settlements</li><li>Airflow DAG every 15 minutes: consume, load, dbt run, dbt test, publish, with retries, SLA and alerting</li><li>dbt staging with dedupe and a quarantine path: staging + quarantine always equals raw</li><li>Custom reconciliation test tying settled value in the marts to staging, to the cent</li><li>LookML views and explores reusing one definition each for authorization rate, decline rate and net settled value</li><li>Dashboard validated against hand-run SQL</li></ul>
+          <p class="mb-4"><strong>Tech stack:</strong> Apache Kafka, Apache Airflow, Docker, Snowflake, dbt Core, Looker (LookML), Python, SQL</p>
+          <a class="btn btn-primary btn-lg rounded-pill readme-btn" href="https://github.com/sayaliwalke30/sayaliwalke30.github.io/blob/master/projects/streaming-payments-platform/README.md" target="_blank"><i class="fa fa-book mr-1"></i> Read the README</a>
+          <a class="btn btn-outline-secondary btn-lg rounded-pill readme-btn portfolio-modal-dismiss" href="#"><i class="fa fa-close"></i> Close</a>
+        </div></div></div>
+      </div>
+    </div>
+
+    <div class="portfolio-modal mfp-hide" id="portfolio-modal-f3">
+      <div class="portfolio-modal-dialog bg-white">
+        <a class="close-button d-none d-md-block portfolio-modal-dismiss" href="#"><i class="fa fa-3x fa-times"></i></a>
+        <div class="container text-center"><div class="row"><div class="col-lg-8 mx-auto">
+          <h2 class="text-secondary text-uppercase mb-0">Metric Monitoring &amp; Experimentation</h2>
+          <hr class="star-dark mb-4">
+          <p class="text-center"><span class="status position-static d-inline-block" style="box-shadow:none;border:1px solid #14b8a6"><i class="fa fa-wrench mr-1"></i>In progress</span></p>
+          <img class="img-fluid mb-4 rounded" src="img/projects/metric-monitoring.jpg" alt="Metric Monitoring &amp; Experimentation">
+          <p class="mb-3">A serverless AWS analytics platform that monitors key business metrics daily, flags anomalies against rolling baselines and analyzes A/B experiments (lift, confidence intervals, sample-ratio checks) so teams get answers without rebuilding queries by hand.</p>
+          <ul class="modal-list mb-4"><li>Event data landed in S3, partitioned by date</li><li>Glue jobs to curated Parquet, queried with Athena</li><li>Daily KPI baselines, anomaly flags and SNS alerts</li><li>Experiment analysis: lift, confidence intervals, sample-ratio mismatch checks</li><li>Step Functions orchestration and AWS CDK infrastructure as code</li></ul>
+          <p class="mb-4"><strong>Tech stack:</strong> AWS S3, Glue, Athena, Step Functions, Lambda, SNS, CDK, Python, SQL, Tableau / Power BI</p>
+          <a class="btn btn-primary btn-lg rounded-pill readme-btn" href="https://github.com/sayaliwalke30/sayaliwalke30.github.io/blob/master/projects/metric-monitoring/README.md" target="_blank"><i class="fa fa-book mr-1"></i> Read the README</a>
+          <a class="btn btn-outline-secondary btn-lg rounded-pill readme-btn portfolio-modal-dismiss" href="#"><i class="fa fa-close"></i> Close</a>
+        </div></div></div>
+      </div>
+    </div>
+
+    <div class="portfolio-modal mfp-hide" id="portfolio-modal-f4">
+      <div class="portfolio-modal-dialog bg-white">
+        <a class="close-button d-none d-md-block portfolio-modal-dismiss" href="#"><i class="fa fa-3x fa-times"></i></a>
+        <div class="container text-center"><div class="row"><div class="col-lg-8 mx-auto">
+          <h2 class="text-secondary text-uppercase mb-0">Governed Metrics Layer</h2>
+          <hr class="star-dark mb-4">
+          <p class="text-center"><span class="status position-static d-inline-block" style="box-shadow:none;border:1px solid #14b8a6"><i class="fa fa-wrench mr-1"></i>In progress</span></p>
+          <img class="img-fluid mb-4 rounded" src="img/projects/governed-metrics.jpg" alt="Governed Metrics Layer">
+          <p class="mb-3">A governed metrics layer where every business metric is defined once, version-controlled, tested and documented, so every dashboard and team gets the same number and business users can explore data safely on their own.</p>
+          <ul class="modal-list mb-4"><li>Star-schema marts with conformed dimensions and documented grain</li><li>One YAML definition per KPI: formula, filters, allowed dimensions, owner</li><li>dbt tests plus metric reconciliation, run in CI on every pull request</li><li>Generated docs and lineage</li><li>Self-service BI model built only on certified metrics</li></ul>
+          <p class="mb-4"><strong>Tech stack:</strong> dbt, Snowflake, SQL, YAML, GitHub Actions, Power BI / Tableau</p>
+          <a class="btn btn-primary btn-lg rounded-pill readme-btn" href="https://github.com/sayaliwalke30/sayaliwalke30.github.io/blob/master/projects/governed-metrics-layer/README.md" target="_blank"><i class="fa fa-book mr-1"></i> Read the README</a>
+          <a class="btn btn-outline-secondary btn-lg rounded-pill readme-btn portfolio-modal-dismiss" href="#"><i class="fa fa-close"></i> Close</a>
+        </div></div></div>
+      </div>
+    </div>
+
+    <div class="portfolio-modal mfp-hide" id="portfolio-modal-f5">
+      <div class="portfolio-modal-dialog bg-white">
+        <a class="close-button d-none d-md-block portfolio-modal-dismiss" href="#"><i class="fa fa-3x fa-times"></i></a>
+        <div class="container text-center"><div class="row"><div class="col-lg-8 mx-auto">
+          <h2 class="text-secondary text-uppercase mb-0">Retail Lakehouse</h2>
+          <hr class="star-dark mb-4">
+          <p class="text-center"><span class="status position-static d-inline-block" style="box-shadow:none;border:1px solid #14b8a6"><i class="fa fa-wrench mr-1"></i>In progress</span></p>
+          <img class="img-fluid mb-4 rounded" src="img/projects/retail-lakehouse.jpg" alt="Retail Lakehouse">
+          <p class="mb-3">A large-scale lakehouse that brings retail transactions together with unstructured data such as product reviews and images, using a bronze / silver / gold medallion design so analysts and data scientists can query both at scale.</p>
+          <ul class="modal-list mb-4"><li>Batch ingestion of tables plus file ingestion for text and images</li><li>Open table format with partitioning and schema evolution</li><li>Distributed bronze &rarr; silver &rarr; gold transforms with quality checks and quarantine</li><li>Text features from reviews and metadata from images</li><li>Partitioning and compaction with a before/after query benchmark</li></ul>
+          <p class="mb-4"><strong>Tech stack:</strong> Python, PySpark, SQL, S3, Delta Lake / Apache Iceberg, Databricks or AWS (Glue / EMR / Athena)</p>
+          <a class="btn btn-primary btn-lg rounded-pill readme-btn" href="https://github.com/sayaliwalke30/sayaliwalke30.github.io/blob/master/projects/retail-lakehouse/README.md" target="_blank"><i class="fa fa-book mr-1"></i> Read the README</a>
+          <a class="btn btn-outline-secondary btn-lg rounded-pill readme-btn portfolio-modal-dismiss" href="#"><i class="fa fa-close"></i> Close</a>
+        </div></div></div>
+      </div>
+    </div>
+
+    <!-- Portfolio Modals: graduate projects -->
     <div class="portfolio-modal mfp-hide" id="portfolio-modal-1">
       <div class="portfolio-modal-dialog bg-white">
         <a class="close-button d-none d-md-block portfolio-modal-dismiss" href="#"><i class="fa fa-3x fa-times"></i></a>
